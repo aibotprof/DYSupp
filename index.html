@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Yield – Knowledge Base | Jobs.cz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fafafa;color:#3a3a4a;line-height:1.65;font-size:14px;overflow-x:hidden}
+a{color:#6366f1;text-decoration:none}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:10px}
+
+.header{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-icon{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.logo-text h1{font-size:15px;font-weight:700;color:#18181b;letter-spacing:-.3px}
+.logo-text span{font-size:11px;color:#a1a1aa;display:block;margin-top:1px}
+.header-search{flex:1;max-width:320px;position:relative}
+.header-search input{width:100%;padding:9px 14px 9px 38px;border-radius:50px;border:1px solid #e4e4e7;background:#fafafa;font-size:13px;outline:none;transition:all .25s}
+.header-search input:focus{border-color:#a5b4fc;background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,.08)}
+.header-search .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.4;pointer-events:none}
+.mob-btn{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:#71717a;padding:4px}
+
+.layout{max-width:1280px;margin:0 auto;display:flex}
+.sidebar{width:240px;flex-shrink:0;position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto;padding:20px 12px;border-right:1px solid #f0f0f2}
+.nav-group{margin-bottom:20px}
+.nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#a1a1aa;padding:0 14px;margin-bottom:8px}
+.nav-btn{width:100%;text-align:left;padding:10px 14px;border-radius:14px;border:none;background:none;font-size:13px;color:#71717a;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s;margin-bottom:2px;position:relative}
+.nav-btn:hover{background:#f4f4f5;color:#3f3f46}
+.nav-btn.active{background:linear-gradient(135deg,#eef2ff,#f5f3ff);color:#4f46e5;font-weight:600;box-shadow:0 1px 3px rgba(99,102,241,.08)}
+.nav-emoji{font-size:18px;width:24px;text-align:center}
+.nav-badge{position:absolute;right:10px;font-size:9px;padding:2px 8px;border-radius:50px;background:#fef3c7;color:#b45309;font-weight:700;letter-spacing:.3px}
+.main{flex:1;min-width:0;padding:32px 48px 80px}
+
+.sec-head{margin-bottom:28px}
+.sec-head .breadcrumb{font-size:11px;color:#a1a1aa;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.sec-head h2{font-size:28px;font-weight:800;color:#18181b;letter-spacing:-.5px}
+.sec-head .sec-desc{font-size:14px;color:#a1a1aa;margin-top:6px}
+
+.card{background:#fff;border-radius:20px;border:1px solid #f0f0f2;padding:28px;margin-bottom:16px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 2px 20px rgba(0,0,0,.03)}
+.card h3{font-size:17px;font-weight:700;color:#18181b;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.card h3 .emoji{font-size:22px}
+.card-accent{border-left:4px solid #6366f1}
+.card-green{border-left:4px solid #10b981}
+.text{color:#71717a;font-size:13.5px;line-height:1.75;white-space:pre-line}
+
+.concept{display:flex;gap:14px;padding:14px 18px;border-radius:16px;background:#fafafa;margin-bottom:6px;transition:all .15s}
+.concept:hover{background:#eef2ff;transform:translateX(4px)}
+.concept-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);flex-shrink:0;margin-top:6px}
+.concept b{color:#18181b;font-size:13px}
+.concept span{color:#71717a;font-size:13px}
+
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#c7d2fe,#ddd6fe)}
+.tl-item{display:flex;gap:20px;margin-bottom:28px;position:relative}
+.tl-num{width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid #a5b4fc;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;z-index:1;margin-left:-32px;box-shadow:0 2px 8px rgba(99,102,241,.1)}
+.tl-tag{font-size:10px;padding:3px 10px;border-radius:50px;background:#eef2ff;color:#4f46e5;font-weight:600;margin-left:8px}
+
+.proc-step{display:flex;gap:16px;padding:16px 18px;border-radius:16px;border:1px solid #f0f0f2;margin-bottom:8px;transition:all .15s}
+.proc-step:hover{border-color:#c7d2fe;background:#fafaff}
+.proc-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#eef2ff,#f5f3ff);color:#4f46e5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+
+.ex-box{border-radius:16px;padding:18px 20px;margin-bottom:10px;font-size:13px;line-height:1.7}
+.ex-box.scenario{background:linear-gradient(135deg,#eef2ff,#f5f3ff)}
+.ex-box.steps{background:#fafafa}
+.ex-box.result{background:#ecfdf5}
+.ex-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.ex-box.scenario .ex-label{color:#4f46e5}
+.ex-box.steps .ex-label{color:#71717a}
+.ex-box.result .ex-label{color:#059669}
+
+.camp-card{border-radius:16px;padding:20px;border:1px solid #f0f0f2;margin-bottom:8px;transition:all .2s}
+.camp-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.04);transform:translateY(-1px)}
+.camp-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:10px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.camp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.camp-tags span{font-size:11px;padding:5px 14px;border-radius:50px;background:#fafafa;color:#71717a;border:1px solid #f0f0f2}
+
+.code-wrap{margin-bottom:14px}
+.code-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.code-lang{font-size:10px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.5px}
+.code-lang.html{background:#fff7ed;color:#ea580c}
+.code-lang.css{background:#eff6ff;color:#2563eb}
+pre.code{background:#1e1e2e;color:#cdd6f4;border-radius:16px;padding:20px;font-size:12px;overflow-x:auto;white-space:pre-wrap;font-family:"SF Mono",Consolas,"Fira Code",monospace;line-height:1.7;border:1px solid #313244}
+.copy-btn{background:#fff;border:1px solid #e4e4e7;padding:5px 14px;border-radius:50px;font-size:11px;color:#71717a;cursor:pointer;transition:all .2s;font-weight:500}
+.copy-btn:hover{border-color:#a5b4fc;color:#4f46e5;box-shadow:0 2px 8px rgba(99,102,241,.1)}
+.copy-btn.copied{border-color:#10b981;color:#10b981;background:#ecfdf5}
+
+.prompt-card{border-radius:16px;border:1px solid #f0f0f2;overflow:hidden;margin-bottom:10px}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fafafa}
+.prompt-head span{font-weight:600;font-size:13px;color:#3f3f46}
+pre.prompt-code{background:#1e1e2e;color:#a6e3a1;padding:18px;font-size:12px;white-space:pre-wrap;font-family:"SF Mono",Consolas,monospace;line-height:1.7;margin:0;border-top:1px solid #313244}
+
+.task-card{background:#fff;border-radius:20px;border:2px solid #e4e4e7;padding:28px;margin-bottom:20px;transition:all .3s}
+.task-card.done{border-color:#10b981;background:linear-gradient(135deg,#ecfdf5,#fff)}
+.task-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.task-num{font-size:32px;font-weight:800;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.task-card.done .task-num{background:linear-gradient(135deg,#10b981,#34d399);-webkit-background-clip:text;background-clip:text}
+.task-pct .num{font-size:32px;font-weight:800;color:#6366f1}
+.task-card.done .task-pct .num{color:#10b981}
+.task-pct small{font-size:11px;color:#a1a1aa;display:block;text-align:right}
+.task-meta{display:flex;gap:8px;margin:8px 0 16px}
+.task-meta span{font-size:11px;padding:5px 14px;border-radius:50px;background:#fafafa;color:#71717a;border:1px solid #f0f0f2}
+.task-goal{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-radius:16px;padding:14px 18px;margin-bottom:16px;font-size:13px}
+.task-goal b{color:#4f46e5;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.progress-bar{height:8px;background:#f4f4f5;border-radius:10px;overflow:hidden;margin-bottom:18px}
+.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#6366f1,#8b5cf6);transition:width .5s cubic-bezier(.4,0,.2,1)}
+.task-card.done .progress-fill{background:linear-gradient(90deg,#10b981,#34d399)}
+.task-step{display:flex;gap:14px;padding:12px 16px;border-radius:14px;margin-bottom:4px;cursor:pointer;transition:all .2s;font-size:13px;user-select:none;align-items:flex-start}
+.task-step:hover{background:#fafafa}
+.task-step.checked{background:#ecfdf5;color:#a1a1aa}
+.task-step.checked .step-text{text-decoration:line-through}
+.step-check{width:26px;height:26px;border-radius:50%;border:2px solid #d4d4d8;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:#a1a1aa;transition:all .2s}
+.task-step.checked .step-check{background:linear-gradient(135deg,#10b981,#34d399);border-color:#10b981;color:#fff;box-shadow:0 2px 8px rgba(16,185,129,.2)}
+.task-box{border-radius:16px;padding:14px 18px;margin-top:10px;font-size:13px;line-height:1.65}
+.task-box.success{background:#ecfdf5}
+.task-box.success b{color:#059669}
+.task-box.tip{background:#fffbeb}
+.task-box.tip b{color:#b45309}
+
+.tip-row{display:flex;gap:14px;padding:14px 18px;border-radius:14px;background:#fafafa;margin-bottom:6px;font-size:13px;transition:all .15s}
+.tip-row:hover{background:#eef2ff;transform:translateX(3px)}
+.tip-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#eef2ff,#f5f3ff);color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+
+.faq-item{border-radius:14px;border:1px solid #f0f0f2;margin-bottom:6px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:#c7d2fe}
+.faq-q{width:100%;text-align:left;padding:16px 18px;background:none;border:none;font-size:13px;font-weight:500;color:#3f3f46;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s;gap:12px}
+.faq-q:hover{background:#fafafa}
+.faq-q .emoji{flex-shrink:0}
+.faq-a{padding:0 18px 16px;font-size:13px;color:#71717a;display:none;line-height:1.75}
+.faq-item.open .faq-a{display:block}
+.faq-toggle{color:#d4d4d8;font-size:20px;flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-toggle{transform:rotate(45deg);color:#6366f1}
+
+.res-link{display:flex;align-items:center;gap:16px;padding:16px;border-radius:16px;transition:all .15s}
+.res-link:hover{background:#fafafa;transform:translateX(4px)}
+.res-icon{width:44px;height:44px;border-radius:14px;background:#fafafa;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s;border:1px solid #f0f0f2}
+.res-link:hover .res-icon{background:#eef2ff;border-color:#c7d2fe}
+.res-link h4{font-size:13px;font-weight:600;color:#18181b}
+.res-link small{font-size:11px;color:#a1a1aa}
+
+.footer{text-align:center;padding:40px 24px;color:#d4d4d8;font-size:11px;border-top:1px solid #f0f0f2;margin-top:60px}
+
+@media(max-width:900px){
+  .sidebar{display:none;position:fixed;top:61px;left:0;right:0;bottom:0;width:100%;z-index:90;background:#fff;border-right:none}
+  .sidebar.open{display:block}
+  .mob-btn{display:block}
+  .header-search{display:none}
+  .main{padding:24px 16px 80px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">DY</div>
+      <div class="logo-text">
+        <h1>Dynamic Yield Docs</h1>
+        <span>Knowledge Base &middot; Jobs.cz HR</span>
+      </div>
+    </div>
+    <div class="header-search">
+      <span class="si">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="Hledej v dokumentaci..." oninput="filterNav()">
+    </div>
+    <button class="mob-btn" onclick="toggleMobile()">&#9776;</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<footer class="footer">&#127919; Dynamic Yield Knowledge Base &middot; Jobs.cz HR &middot; 2026</footer>
+
+<script>
+// ── DATA STORE (in-memory, no localStorage) ──
+var taskState = {};
+var activeSection = "intro";
+
+// ── SECTIONS ──
+var DATA = [
+  {
+    id:"intro", icon:"\uD83C\uDFAF", title:"Co je Dynamic Yield", group:"Zaklady",
+    desc:"Zakladni prehled platformy",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDCA1</span> Vitej v Dynamic Yield</h3>'
+      +'<p class="text">Dynamic Yield (DY) je personalizacni platforma od Mastercard. Umoznuje zobrazovat ruzny obsah ruznym uzivatelum webu podle jejich chovani, segmentace a dat.\n\nV kontextu Jobs.cz to znamena: ruznym kandidatum a firmam ukazujes jiny obsah \u2013 jiny banner, jine nabidky praci, jine pop-upy. Ty budes ten, kdo tyto zazitky vytvari.\n\n\uD83C\uDFE2 Pro HR obor (Jobs.cz) typicky personalizujes:\n\u2022 Hero bannery s nabidkami praci podle oboru kandidata\n\u2022 Pop-upy pro registraci novych kandidatu\n\u2022 Doporuceni pracovnich pozic na zaklade historie\n\u2022 Notifikace o novych nabidkach v oblibene kategorii\n\u2022 A/B testy ruznych CTA pro zamestnavatele</p></div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDCD6</span> Klicove pojmy</h3>'
+      +concepts([
+        ["Campaign \uD83D\uDCE6","Hlavni kontejner \u2013 obsahuje experiences a variations. Typy: Dynamic Content, Custom Code, Overlays, Notifications, Recommendations."],
+        ["Experience \uD83C\uDFAF","Pravidlo urcujici komu, kdy a kde se zobrazi obsah. Definujes targeting, stranku a variace."],
+        ["Variation \uD83C\uDFA8","Konkretni verze obsahu (banner, pop-up, kod). Muzes mit vice variaci pro A/B testovani."],
+        ["Template \uD83D\uDCC4","Znovupouzitelna predloha s HTML/CSS/JS a promennymi. DY ma stovky hotovych, nebo si vytvoris vlastni."],
+        ["CSS Selector \uD83D\uDD17","Rika DY KAM na strance vlozit obsah \u2013 napr. '.hero-banner' nebo '#hp-jobs-slot'."],
+        ["A/B Test \u2696\uFE0F","Porovnani dvou+ variaci. DY automaticky meri konverze a alokuje traffic k vitezi."],
+        ["Segment \uD83D\uDC65","Skupina uzivatelu \u2013 novy vs. vracejici se kandidat, geo, zarizeni, obor atd."],
+        ["Control Group \uD83E\uDDEA","Cast uzivatelu bez variace \u2013 slouzi k mereni skutecneho dopadu kampane."]
+      ])+'</div>';}
+  },
+  {
+    id:"workflow", icon:"\u267B\uFE0F", title:"Workflow v DY", group:"Zaklady",
+    desc:"Zivotni cyklus kampane",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDD04</span> Zivotni cyklus kampane</h3>'
+      +timeline([
+        ["Grafik vytvori design","Pripravi banner/overlay ve Figme. Exportuje assets a preda designovy soubor.","\uD83C\uDFA8 Design"],
+        ["Prevod na kod","Ty (nebo Claude AI) prevedes Figma design na HTML + CSS + JS. Kod musi byt responsivni.","\uD83D\uDCBB Kodovani"],
+        ["Nahrani do DY","Vytvoris kampan/sablonu v DY, vlozis kod, nastavis promenne (texty, barvy, obrazky).","\u2699\uFE0F DY Setup"],
+        ["Nastaveni targetingu","Komu se zobrazi (segment), kde (URL), kdy (cas) a jak (selector).","\uD83C\uDFAF Targeting"],
+        ["QA a Preview","DY preview mode. Desktop i mobil. Staging pred produkci.","\uD83E\uDDEA Testovani"],
+        ["Launch a Monitor","Kampan jde live. Sledis CTR, konverze, revenue. Optimalizujes.","\uD83D\uDE80 Live"]
+      ])+'</div>';}
+  },
+  {
+    id:"figma", icon:"\uD83C\uDFA8", title:"Figma \u2192 HTML \u2192 DY", group:"Tvorba",
+    desc:"Jak prevest design na kod",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\u2728</span> Tvuj hlavni denni ukol</h3>'
+      +'<p class="text">DY neprijima Figma soubory primo. Potrebuje cisty HTML + CSS + JS kod.\n\n\uD83C\uDFA8 Grafik ti doda design \u2192 \uD83E\uDD16 Ty z nej udelas kod pomoci Claude AI \u2192 \uD83D\uDCE6 Kod vlozis do DY sablony.\n\nPro Jobs.cz to typicky znamena prevod banneru s nabidkami praci, registracnich formularu nebo hero sekci.</p></div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDCCB</span> Postup krok za krokem</h3>'
+      +procSteps([
+        ["\uD83D\uDCE4 Export z Figmy","Otevri design ve Figme \u2192 Exportuj obrazky (PNG/SVG/WebP) \u2192 Zapis rozmery, barvy (#hex), fonty, spacing. Udelej screenshot."],
+        ["\uD83E\uDD16 Otevri Claude AI","Jdi na claude.ai \u2192 Vyber model Claude Opus 4.6 (nejpokrocilejsi). Je v dropdown menu nahore."],
+        ["\uD83D\uDCCE Nahraj screenshot","Klikni na prilohu \u2192 nahraj screenshot z Figmy. Zadej prompt (viz knihovna). Claude analyzuje a vygeneruje kod."],
+        ["\uD83D\uDC41\uFE0F Zkontroluj artifact","Claude vytvori live preview. Klikni na nej, porovnej s Figmou. Iteruj dokud neni perfektni."],
+        ["\uD83D\uDCE5 Vloz do DY","HTML \u2192 HTML tab, CSS \u2192 CSS tab, JS \u2192 JS tab. Obrazky nahraj na CDN."]
+      ])+'</div>'
+      +'<div class="card card-accent"><h3><span class="emoji">\uD83C\uDFE2</span> Realny priklad: Hero banner \u201eNajdi praci v IT\u201c</h3>'
+      +'<div class="ex-box scenario"><div class="ex-label">\uD83D\uDCCC Zadani</div>Marketing chce novy hero banner na homepage Jobs.cz: velky obrazek IT profesionala vlevo, nadpis \u201eNajdi svou praci v IT\u201c + popis + CTA \u201eProzkoumej nabidky\u201c vpravo. Desktop 1440px, mobil vertikalne.</div>'
+      +'<div class="ex-box steps"><div class="ex-label">\uD83D\uDEE0\uFE0F Postup</div><pre style="white-space:pre-wrap;font-family:inherit;margin:0">1. Screenshot z Figmy + export obrazku\n2. Claude AI: nahraj screenshot + prompt pro banner\n3. Prompt: \u201ePreved tento design na DY banner. Responsivni. Promenne: ${title}, ${subtitle}, ${ctaText}, ${ctaUrl}, ${imageUrl}, ${bgColor}.\u201c\n4. Zkontroluj artifact \u2013 iteruj\n5. V DY: Assets \u2192 Templates \u2192 New \u2192 Dynamic Content\n6. Vloz HTML/CSS/JS do tabu\n7. Convert to Variable: title, subtitle, ctaText\n8. Preview na desktopu i mobilu</pre></div>'
+      +'<div class="ex-box result"><div class="ex-label">\u2705 Vysledek</div>Fungujici DY sablona s promennymi. Marketer muze menit texty a obrazky bez kodovani.</div></div>';}
+  },
+  {
+    id:"templates", icon:"\uD83D\uDCC4", title:"Sablony v DY", group:"Tvorba",
+    desc:"Jak funguje sablonovaci system",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDDC2\uFE0F</span> Sablony \u2013 zaklad tve prace</h3>'
+      +'<p class="text">\uD83D\uDCE6 V DY existuji dva typy sablon:\n\n1\uFE0F\u20E3 Out-of-the-box sablony \u2013 stovky hotovych na dynamicyield.com/templates\n2\uFE0F\u20E3 Custom sablony \u2013 vlastni kod v Assets \u2192 Templates\n\nKazda sablona ma 3 zalozky:\n\uD83D\uDFE7 HTML tab \u2013 struktura a obsah\n\uD83D\uDD35 CSS tab \u2013 styly a vzhled\n\uD83D\uDFE1 JS tab \u2013 interaktivita a logika</p></div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDD27</span> Promenne \u2013 klic k flexibilite</h3>'
+      +concepts([
+        ["Convert to Variable \uD83D\uDD04","V editoru oznac hodnotu \u2192 klik Convert to Variable. Marketer pak meni hodnotu BEZ upravy kodu."],
+        ["${nazevPromenne} \uD83C\uDFF7\uFE0F","Syntaxe DY promennych. Napr. ${title}, ${bgColor}, ${imageUrl}. Renderuji se automaticky."],
+        ["Systemove promenne \u2699\uFE0F","${campaignName}, ${variationName}, ${dyTagId} (unikatni ID prvku pro izolaci CSS)."],
+        ["Dynamicke hodnoty \uD83D\uDD17","Plneni z recommendation engine, URL parametru, cookies, geolokace."]
+      ])+'</div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDCBB</span> Ukazkovy kod: Jobs.cz banner sablona</h3>'
+      +codeBlock("html",'<div class="dy-jobs" id="dy-jobs-${dyTagId}">\n  <div class="dy-jobs__img">\n    <img src="${imageUrl}" alt="${title}" />\n  </div>\n  <div class="dy-jobs__body">\n    <span class="dy-jobs__badge">${badgeText}</span>\n    <h2 class="dy-jobs__title">${title}</h2>\n    <p class="dy-jobs__desc">${subtitle}</p>\n    <a href="${ctaUrl}" class="dy-jobs__cta">${ctaText}</a>\n  </div>\n</div>')
+      +codeBlock("css",'.dy-jobs {\n  display: flex; align-items: center; gap: 40px;\n  max-width: 1200px; margin: 0 auto; padding: 48px;\n  background: ${bgColor}; border-radius: 24px;\n}\n.dy-jobs__badge {\n  display: inline-block; padding: 6px 16px;\n  background: #6366f1; color: #fff; border-radius: 50px;\n  font-size: 12px; font-weight: 600;\n}\n.dy-jobs__title { font-size: 36px; font-weight: 800; color: #18181b; margin-top: 16px; }\n.dy-jobs__desc { font-size: 16px; color: #71717a; margin-top: 12px; }\n.dy-jobs__cta {\n  display: inline-block; margin-top: 28px; padding: 14px 36px;\n  background: #6366f1; color: #fff; border-radius: 50px;\n  font-weight: 600; transition: all 0.25s;\n}\n.dy-jobs__cta:hover { background: #4f46e5; transform: translateY(-2px); }\n.dy-jobs__img { flex: 0 0 45%; }\n.dy-jobs__img img { width: 100%; border-radius: 20px; }\n\n@media (max-width: 768px) {\n  .dy-jobs { flex-direction: column; padding: 24px; }\n  .dy-jobs__title { font-size: 24px; }\n}')
+      +'<p style="font-size:12px;color:#a1a1aa;background:#fafafa;padding:14px 18px;border-radius:14px;margin-top:10px">\uD83D\uDCA1 Vsimni si ${dyTagId} v ID \u2013 izoluje styly. ${badgeText} zobrazuje napr. \u201e\uD83D\uDD25 Hot nabidka\u201c nebo \u201e\u2728 Nove\u201c.</p></div>';}
+  },
+  {
+    id:"campaigns", icon:"\uD83D\uDCCA", title:"Typy kampani", group:"Tvorba",
+    desc:"5 hlavnich typu kampani",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDCCB</span> 5 hlavnich typu kampani</h3>'
+      +campCards([
+        ["Dynamic Content","#6366f1","\uD83D\uDCE6 Nejcastejsi typ. Vklada HTML obsah na stranku.","Replace / Before / After element, Embed","Bannery, hero sekce s nabidkami praci"],
+        ["Custom Code","#8b5cf6","\uD83D\uDCBB JS + CSS pro manipulaci s existujicimi prvky.","Cela stranka","Skryt/presunout prvek, pridat logiku, zmena poradi"],
+        ["Overlay / Pop-up","#3b82f6","\uD83D\uDFE6 Zobrazi se pres stranku jako modal.","Pres celou stranku","Registrace kandidata, promo, exit intent"],
+        ["Notification Bar","#06b6d4","\uD83D\uDD14 Male bannery nahore/dole stranky.","Top / Bottom / Slide-in","Novy obor, countdown, cookies consent"],
+        ["Recommendations","#10b981","\uD83E\uDD16 Doporuceni pohanena ML algoritmem.","Widget na strance","'Podobne pozice', 'Lide take hledali'"]
+      ])+'</div>';}
+  },
+  {
+    id:"claude", icon:"\uD83E\uDD16", title:"Claude AI \u2013 Tvuj nastroj", group:"Nastroje",
+    desc:"Jak efektivne pouzivat Claude",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\u2728</span> Proc Claude AI?</h3>'
+      +'<p class="text">Claude AI od Anthropic je tvuj hlavni pracovni nastroj:\n\n\uD83E\uDDE0 Rozumi HTML, CSS, JS na expertni urovni\n\uD83D\uDDBC\uFE0F Analyzuje obrazky (screenshoty z Figmy)\n\u26A1 Vytvari artifacts \u2013 zive preview kodu primo v chatu\n\uD83C\uDFC6 Opus 4.6 je nejinteligentnejsi model\n\uD83D\uDD04 Iterativni \u2013 reknes co zmenit a hned upravi\n\uD83C\uDFE2 Rozumi kontextu HR/Jobs.cz kdyz mu vysvetlis</p></div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDE80</span> Jak zacit</h3>'
+      +concepts([
+        ["\uD83C\uDF10 Odkaz","claude.ai \u2013 prihlas se, Pro ucet za $20/mes pro Opus 4.6."],
+        ["\uD83E\uDDE0 Model","Vzdy vyber Claude Opus 4.6 v dropdown nahore. Nejpokrocilejsi."],
+        ["\uD83D\uDCCE Design","Ikona prilohy \u2192 nahraj screenshot z Figmy. Claude ho analyzuje."],
+        ["\uD83D\uDC41\uFE0F Artifacts","Claude vytvori live preview kodu. Klikni pro zobrazeni vysledku."],
+        ["\uD83D\uDD04 Iterace","Pis: 'Zmen barvu na #4f46e5' nebo 'Pridej hover'. Claude upravi existujici kod."],
+        ["\uD83D\uDCCB Export","Copy v artifactu \u2192 rozdel HTML, CSS, JS do prislusnych DY tabu."]
+      ])+'</div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDCDA</span> Knihovna promptu pro Jobs.cz</h3>'
+      +promptCard("\uD83D\uDDBC\uFE0F Banner s nabidkami praci","Preved tento Figma design na DY banner pro Jobs.cz. HTML + CSS, responsivni (1440px, 768px, 375px). Promenne: ${title}, ${subtitle}, ${ctaText}, ${ctaUrl}, ${imageUrl}, ${bgColor}, ${badgeText}. Zachovej presny design.")
+      +promptCard("\uD83D\uDCDD Registracni pop-up","Vytvor overlay pro Dynamic Yield \u2013 registrace kandidata. Zaviraci krizek, tmavy backdrop opacity 0.5, modal border-radius 24px. Email input + jmeno + submit. Promenne: ${title}, ${text}, ${ctaText}. Animace fade-in.")
+      +promptCard("\uD83D\uDD14 Notification \u2013 nove pozice","Vytvor notification bar pro DY. Fixed nahore, zaviraci X. Text: 'Nove pozice ve vasem oboru!' Promenne pro text a barvu. Slide-down animace.")
+      +promptCard("\uD83D\uDCBC Karta pracovni pozice","Vytvor job card pro DY recommendations. Logo firmy, nazev pozice, lokalita, plat, badge (Remote/Hybrid), CTA 'Zobrazit'. Hover efekt. Promenne pro vsechny hodnoty.")
+      +promptCard("\u2699\uFE0F Oprava DY kodu","Tento DY kod nefunguje: [vloz kod]. Oprav pro Dynamic Yield \u2013 kompatibilita s DY rendrem, responsivita, ${dyTagId} izolace.")
+      +'</div>';}
+  },
+  {
+    id:"examples", icon:"\uD83D\uDCA1", title:"Realne priklady", group:"Praxe",
+    desc:"3 scenare z Jobs.cz praxe",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83C\uDF93</span> Ucime se na realnych situacich</h3>'
+      +'<p class="text">Tri scenare primo z prostredi HR portalu Jobs.cz. Kazdy obsahuje zadani od marketingu, tvuj postup a ocekavany vysledek.</p></div>'
+      +realExample(
+        "\uD83C\uDFE2 Priklad 1: Sezonni kampan \u201eIT jaro 2026\u201c",
+        "Marketing rika: 'Na homepage potrebujeme banner pro jarni IT kampan. Cilime na vracejici se kandidaty, kteri hledali IT pozice. A/B testujeme dve verze \u2013 jednu s fotkou tymu a druhou s ilustraci. CTA: Prozkoumej nabidky.'",
+        "1. Exportuj assets z Figmy (2 verze banneru)\n2. Claude AI: nahraj screenshot + prompt pro banner\n3. Vytvor kod pro obe variace\n4. DY: Assets \u2192 Templates \u2192 New \u2192 Dynamic Content\n5. Vloz HTML/CSS/JS, nastav promenne\n6. 2 variace (fotka vs. ilustrace)\n7. Segment: 'Returning + IT job seekers'\n8. Selector: '.hero-section' na Homepage\n9. Control group: 15 %\n10. Preview \u2192 QA \u2192 Launch",
+        "DY zobrazi banner jen IT kandidatum a po tydnu vidis, ktera vizualni verze generuje vic kliknuti na nabidky."
+      )
+      +realExample(
+        "\uD83D\uDCDD Priklad 2: Registracni pop-up pro nove navstevniky",
+        "Produktovy tym chce zvysit registrace. Pop-up nabidne: 'Zaloz si profil a dostaves nabidky na miru.' Jen pro anonymni navstevniky, jen na strankach s nabidkami, max 1x za session.",
+        "1. Claude AI: prompt pro registracni overlay\n2. Pridej: email input + jmeno + vyber oboru\n3. Claude vygeneruje overlay s formularem\n4. DY: Overlay kampan, Trigger: 30s na strance\n5. Segment: 'Anonymous visitors'\n6. URL: contains '/nabidka/' nebo '/pozice/'\n7. Frequency capping: 1x za session\n8. JS: odeslani do CRM/databaze\n9. Metric: Registration rate\n10. Control: 10 %",
+        "Pop-up se zobrazi jen novym navstevnikum po 30s na strankach s nabidkami. Sledis registration rate."
+      )
+      +realExample(
+        "\uD83E\uDD16 Priklad 3: Doporuceni \u201ePodobne pozice\u201c na detailu nabidky",
+        "PM chce na strance nabidky (job detail) carousel 'Podobne pozice'. Widget pod popisem prace. Doporuceni generuje DY algoritmus na zaklade oboru a lokality.",
+        "1. DY: Recommendations kampan\n2. Strategie: 'Similar Items' (podobne pozice)\n3. Sablona: custom job card z Claude\n4. Pocet: 4 (desktop), 2 (mobil)\n5. Stranka: Job Detail (URL pattern /pozice/*)\n6. Selector: '#similar-jobs'\n7. Fallback: 'Nejhledanejsi pozice' pokud malo dat\n8. Metric: Recommendation CTR + Apply rate\n9. QA na ruznych pozicich\n10. Launch a sleduj performance",
+        "Kazda nabidka ukazuje jine doporuceni. ML se uci a zlepsuje relevanci \u2013 kandidati vidi presnejsi nabidky."
+      );}
+  },
+  {
+    id:"tasks", icon:"\u2705", title:"3 ukoly pro start", group:"Praxe", badge:"TODO",
+    desc:"Tvoje prvni kroky",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83C\uDFC1</span> Tvoje prvni 3 ukoly</h3>'
+      +'<p class="text">Udelej je v poradi \u2013 kazdy stavi na predchozim. Az je dokoncis, budes pripraveny na realnou praci s DY na Jobs.cz. \uD83D\uDCAA</p></div>'
+      +taskCard(1,"\uD83D\uDDBC\uFE0F Vytvor Jobs.cz banner v Claude AI a vloz do DY","Zacatecnik","2\u20133 hodiny","\uD83C\uDFAF Naucit se cely flow: Figma \u2192 Claude \u2192 DY",[
+        "Otevri Figmu a najdi existujici banner design pro Jobs.cz (zeptej se grafika)",
+        "Udelej screenshot banneru, zapis barvy (#hex), fonty, rozmery",
+        "Otevri claude.ai \u2192 vyber Claude Opus 4.6",
+        "Nahraj screenshot + prompt pro Jobs.cz banner z knihovny",
+        "Zkontroluj artifact \u2013 porovnej s Figmou, iteruj az do shody",
+        "V DY: Assets \u2192 Templates \u2192 New \u2192 Dynamic Content",
+        "Vloz HTML do HTML tabu, CSS do CSS tabu",
+        "Oznac texty \u2192 Convert to Variable (title, subtitle, ctaText, badgeText)",
+        "Uloz sablonu \u2192 otevri Preview",
+        "Zkontroluj desktop (1440px) i mobil (375px) v preview"
+      ],"Mas fungujici sablonu v DY s promennymi, ktera vizualne odpovida Figma designu.","\uD83D\uDCA1 Neboj se iterovat s Claude: 'Nadpis zmensi na 28px', 'Pozadi na #F5F3FF', 'Pridej badge Nove'.")
+      +taskCard(2,"\u2696\uFE0F Spust A/B test: fotka vs. ilustrace na banneru","Mirne pokrocily","1\u20132 hodiny","\uD83C\uDFAF Naucit se kampane, variace a A/B testy",[
+        "V DY: Campaigns \u2192 New \u2192 Dynamic Content",
+        "Pojmenuj: DC_HP_ITBanner_A-B_" + new Date().toISOString().slice(0,10),
+        "Umisteni: Replace Element \u2192 CSS selector hero banneru na HP",
+        "Experience \u2192 targeting: All Users \u2192 stranka: Homepage",
+        "Variace A: sablona z Ukolu 1 s fotkou IT profesionala",
+        "Variace B: stejna sablona ale s ilustraci (zmen ${imageUrl})",
+        "Alokace: 45% A, 45% B, 10% Control",
+        "Primary Metric: Click-through rate (CTR)",
+        "Preview \u2192 over obe variace desktop + mobil",
+        "Spust na staging \u2192 pozadej seniora o review pred produkci"
+      ],"Bezici A/B test se dvema variacemi a control group na stagingu.","\u26A0\uFE0F VZDY si nech zkontrolovat seniorem. Prvnich 5\u201310 kampani = review povinny!")
+      +taskCard(3,"\uD83D\uDD14 Notification bar: \u201eNove IT pozice ve vasem kraji\u201c","Pokrocily zacatecnik","2\u20133 hodiny","\uD83C\uDFAF Naucit se targeting, segmentaci a notifikace",[
+        "V Claude AI: prompt pro notification bar z knihovny",
+        "Text: 'Nove IT pozice ve vasem kraji! \u2192 Zobrazit' + zaviraci X",
+        "Otestuj v Claude artifact \u2013 animace + zavreni funguje",
+        "V DY: Assets \u2192 Templates \u2192 New \u2192 Notification \u2192 vloz kod",
+        "Audiences \u2192 New Segment: obor = IT AND lokace = kandidatuv kraj",
+        "Pojmenuj segment: IT_Candidates_Local",
+        "Kampan: Notification \u2192 Top Bar \u2192 NB_JobDetail_NewITJobs",
+        "Targeting: segment IT_Candidates_Local",
+        "Frequency: max 1x za den (ne session!)",
+        "Preview \u2192 QA \u2192 staging \u2192 review \u2192 launch"
+      ],"Notification se zobrazi POUZE IT kandidatum v jejich kraji, max 1x/den, s funknim zaviranim.","\uD83D\uDCA1 V DY Preview simuluj podminky \u2013 nastav obor IT a lokaci rucne pro overeni segmentu.");}
+  },
+  {
+    id:"tips", icon:"\uD83D\uDC8E", title:"Tipy a problemy", group:"Reference",
+    desc:"Zlata pravidla a FAQ",
+    render: function(){return ''
+      +'<div class="card"><h3><span class="emoji">\uD83C\uDFC6</span> 10 zlatych pravidel</h3>'
+      +tips([
+        "\uD83E\uDDEA Vzdy testuj na staging PRED produkci. DY preview mode pouzivej na kazdou kampan.",
+        "\uD83D\uDCF1 Kazdy kod musi byt responsivni. Testuj na 1920, 1366, 768 a 375px.",
+        "\uD83C\uDFF7\uFE0F Pojmenovavej: [Typ]_[Stranka]_[Popis]_[Datum]. Napr: DC_HP_ITBanner_2026Q1.",
+        "\uD83D\uDD12 Pouzivej ${dyTagId} v CSS \u2013 zabrani konfliktu mezi kampanemi.",
+        "\u26D4 Nikdy nemaz live kampan \u2013 pausni \u2192 over dopad \u2192 archivuj.",
+        "\uD83D\uDCCA Vzdy control group 10\u201320 % \u2013 jinak nemeris skutecny dopad.",
+        "\uD83D\uDDBC\uFE0F Obrazky na CDN, ne do DY. Max 200 KB, pouzivej WebP.",
+        "\u2696\uFE0F A/B testuj jen jednu zmenu \u2013 jinak nevis co zpusobilo rozdil.",
+        "\uD83E\uDD16 Nez jdes do DY, validuj kod v Claude AI artifact preview.",
+        "\uD83D\uDCD6 Pri potizich: support.dynamicyield.com \u2013 odpoved na 90 % problemu."
+      ])+'</div>'
+      +'<div class="card"><h3><span class="emoji">\u2753</span> Caste problemy</h3>'
+      +faq([
+        ["\uD83D\uDEAB Banner se nezobrazuje","Zkontroluj: 1) Kampan Running? 2) Spravny CSS selector? 3) Existuje element na strance? 4) Ad blocker? 5) DY script nacteny? \u2192 DevTools Console \u2192 hledej 'DY'."],
+        ["\uD83C\uDFA8 Styly koliduji s webem","Pouzivej CSS selektory s ${dyTagId}. Napr: #dy-jobs-${dyTagId}. !important jen jako posledni reseni."],
+        ["\uD83D\uDCF1 Nefunguje na mobilu","Over media queries + viewport meta tag. DY preview \u2192 mobilni rozliseni. Casto chybi flex-direction: column."],
+        ["\uD83C\uDFF7\uFE0F Promenne se nerenderuji","Syntaxe ${nazev} bez mezer. Musi byt vytvorena pres Convert to Variable. Hodnoty = plain text."],
+        ["\uD83D\uDCCA A/B test nema data","Potrebujes traffic \u2013 min. 7 dni. Over primary metric a control group.",
+        ],
+        ["\uD83E\uDD16 Claude kod nefunguje v DY","Claude generuje moderni CSS (grid, :has()). script tagy patri do JS tabu, ne HTML. Over kompatibilitu."]
+      ])+'</div>'
+      +'<div class="card"><h3><span class="emoji">\uD83D\uDD17</span> Dulezite odkazy</h3>'
+      +resources([
+        ["\uD83E\uDD16","Claude AI","https://claude.ai","Hlavni nastroj pro kod. Opus 4.6."],
+        ["\uD83D\uDCD6","DY Knowledge Base","https://support.dynamicyield.com","Oficialni dokumentace."],
+        ["\uD83C\uDFA8","DY Templates","https://www.dynamicyield.com/templates/","Stovky hotovych sablon."],
+        ["\uD83D\uDCBB","DY Developer Docs","https://dy.dev","API a technicka dokumentace."],
+        ["\uD83C\uDFA8","Figma","https://www.figma.com","Design tool pro bannery."]
+      ])+'</div>';}
+  }
+];
+
+// ── HELPER FUNCTIONS ──
+
+function concepts(items){
+  var h="";
+  for(var i=0;i<items.length;i++){
+    h+='<div class="concept"><div class="concept-dot"></div><div><b>'+items[i][0]+'</b> <span>\u2013 '+items[i][1]+'</span></div></div>';
+  }
+  return h;
+}
+
+function timeline(items){
+  var h="<div class=\"timeline\">";
+  for(var i=0;i<items.length;i++){
+    h+='<div class="tl-item"><div class="tl-num">'+(i+1)+'</div><div><b style="font-size:14px;color:#18181b">'+items[i][0]+'</b><span class="tl-tag">'+items[i][2]+'</span><p style="font-size:13px;color:#71717a;margin-top:4px">'+items[i][1]+'</p></div></div>';
+  }
+  return h+"</div>";
+}
+
+function procSteps(items){
+  var h="";
+  for(var i=0;i<items.length;i++){
+    h+='<div class="proc-step"><div class="proc-num">'+(i+1)+'</div><div><b style="font-size:13px;color:#18181b">'+items[i][0]+'</b><p style="font-size:13px;color:#71717a;margin-top:4px">'+items[i][1]+'</p></div></div>';
+  }
+  return h;
+}
+
+function codeBlock(lang, code){
+  var id="c"+Math.random().toString(36).substr(2,8);
+  return '<div class="code-wrap"><div class="code-head"><span class="code-lang '+lang+'">'+lang.toUpperCase()+'</span><button class="copy-btn" onclick="copyCode(this,\''+id+'\')">kopirovat</button></div><pre class="code" id="'+id+'">'+escHtml(code)+'</pre></div>';
+}
+
+function promptCard(name, prompt){
+  var id="p"+Math.random().toString(36).substr(2,8);
+  return '<div class="prompt-card"><div class="prompt-head"><span>'+name+'</span><button class="copy-btn" onclick="copyCode(this,\''+id+'\')">kopirovat</button></div><pre class="prompt-code" id="'+id+'">'+escHtml(prompt)+'</pre></div>';
+}
+
+function campCards(items){
+  var h="";
+  for(var i=0;i<items.length;i++){
+    h+='<div class="camp-card"><h4><span class="camp-dot" style="background:'+items[i][1]+'"></span>'+items[i][0]+'</h4><p style="font-size:13px;color:#71717a">'+items[i][2]+'</p><div class="camp-tags"><span>\uD83D\uDCCD '+items[i][3]+'</span><span>\uD83D\uDCA1 '+items[i][4]+'</span></div></div>';
+  }
+  return h;
+}
+
+function realExample(title, scenario, steps, result){
+  return '<div class="card card-accent"><h3>'+title+'</h3><div class="ex-box scenario"><div class="ex-label">\uD83D\uDCCC Zadani</div>'+scenario+'</div><div class="ex-box steps"><div class="ex-label">\uD83D\uDEE0\uFE0F Postup</div><pre style="white-space:pre-wrap;font-family:inherit;margin:0">'+steps+'</pre></div><div class="ex-box result"><div class="ex-label">\u2705 Vysledek</div>'+result+'</div></div>';
+}
+
+function taskCard(num, title, diff, time, goal, steps, success, tip){
+  var h='<div class="task-card" id="task-'+num+'"><div class="task-header"><div><div class="task-num">#'+num+'</div><b style="font-size:16px;color:#18181b">'+title+'</b><div class="task-meta"><span>'+diff+'</span><span>\u23F1 '+time+'</span></div></div><div class="task-pct"><div class="num" id="pct-'+num+'">0%</div><small>hotovo</small></div></div>';
+  h+='<div class="task-goal"><b>'+goal+'</b></div>';
+  h+='<div class="progress-bar"><div class="progress-fill" id="bar-'+num+'" style="width:0%"></div></div>';
+  for(var i=0;i<steps.length;i++){
+    h+='<div class="task-step" data-task="'+num+'" data-step="'+i+'" onclick="toggleTaskStep(this)"><div class="step-check">'+(i+1)+'</div><span class="step-text">'+steps[i]+'</span></div>';
+  }
+  h+='<div class="task-box success"><b>\u2705 USPECH = </b>'+success+'</div>';
+  h+='<div class="task-box tip"><b>\uD83D\uDCA1 TIP: </b>'+tip+'</div>';
+  h+='</div>';
+  return h;
+}
+
+function tips(items){
+  var h="";
+  for(var i=0;i<items.length;i++){
+    h+='<div class="tip-row"><div class="tip-num">'+(i+1)+'</div><span>'+items[i]+'</span></div>';
+  }
+  return h;
+}
+
+function faq(items){
+  var h="";
+  for(var i=0;i<items.length;i++){
+    h+='<div class="faq-item" id="faq-'+i+'"><button class="faq-q" onclick="toggleFaq('+i+')"><span>'+items[i][0]+'</span><span class="faq-toggle">+</span></button><div class="faq-a">'+items[i][1]+'</div></div>';
+  }
+  return h;
+}
+
+function resources(items){
+  var h="";
+  for(var i=0;i<items.length;i++){
+    h+='<a class="res-link" href="'+items[i][2]+'" target="_blank"><div class="res-icon">'+items[i][0]+'</div><div><h4>'+items[i][1]+'</h4><small>'+items[i][3]+'</small></div></a>';
+  }
+  return h;
+}
+
+function escHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+// ── NAVIGATION ──
+
+function buildNav(){
+  var sb=document.getElementById("sidebar");
+  var groups={};
+  for(var i=0;i<DATA.length;i++){
+    var g=DATA[i].group||"Ostatni";
+    if(!groups[g]) groups[g]=[];
+    groups[g].push(DATA[i]);
+  }
+  var h="";
+  for(var gn in groups){
+    h+='<div class="nav-group"><div class="nav-label">'+gn+'</div>';
+    for(var j=0;j<groups[gn].length;j++){
+      var s=groups[gn][j];
+      var badge=s.badge?'<span class="nav-badge">'+s.badge+'</span>':"";
+      h+='<button class="nav-btn'+(s.id===activeSection?" active":"")+'" onclick="navigate(\''+s.id+'\')" data-navid="'+s.id+'"><span class="nav-emoji">'+s.icon+'</span><span>'+s.title+'</span>'+badge+'</button>';
+    }
+    h+='</div>';
+  }
+  sb.innerHTML=h;
+}
+
+function navigate(id){
+  activeSection=id;
+  buildNav();
+  renderMain();
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderMain(){
+  var sec=null;
+  for(var i=0;i<DATA.length;i++){if(DATA[i].id===activeSection){sec=DATA[i];break;}}
+  if(!sec) return;
+  var m=document.getElementById("main");
+  m.innerHTML='<div class="sec-head"><div class="breadcrumb"><span>'+sec.icon+'</span> <span>'+(sec.group||"")+'</span> <span>\u203A</span> <span>'+sec.title+'</span></div><h2>'+sec.title+'</h2><p class="sec-desc">'+( sec.desc||"")+'</p></div>'+sec.render();
+  restoreTaskState();
+}
+
+function filterNav(){
+  var q=document.getElementById("searchInput").value.toLowerCase();
+  var btns=document.querySelectorAll(".nav-btn");
+  for(var i=0;i<btns.length;i++){
+    var txt=btns[i].textContent.toLowerCase();
+    btns[i].style.display=txt.indexOf(q)>-1?"":"none";
+  }
+}
+
+function toggleMobile(){
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+// ── INTERACTIONS ──
+
+function copyCode(btn, id){
+  var el=document.getElementById(id);
+  if(!el) return;
+  var text=el.textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent="\u2713 hotovo";
+      btn.classList.add("copied");
+      setTimeout(function(){btn.textContent="kopirovat";btn.classList.remove("copied");},2000);
+    });
+  }
+}
+
+function toggleFaq(i){
+  var el=document.getElementById("faq-"+i);
+  if(!el) return;
+  var isOpen=el.classList.toggle("open");
+  el.querySelector(".faq-toggle").textContent=isOpen?"\u00D7":"+";
+}
+
+function toggleTaskStep(el){
+  var t=el.getAttribute("data-task");
+  var s=el.getAttribute("data-step");
+  var key=t+"-"+s;
+  taskState[key]=!taskState[key];
+  if(taskState[key]){
+    el.classList.add("checked");
+    el.querySelector(".step-check").textContent="\u2713";
+  } else {
+    el.classList.remove("checked");
+    el.querySelector(".step-check").textContent=""+(parseInt(s)+1);
+  }
+  updateTaskProgress(t);
+}
+
+function updateTaskProgress(tn){
+  var steps=document.querySelectorAll('.task-step[data-task="'+tn+'"]');
+  var done=0;
+  for(var i=0;i<steps.length;i++){
+    if(steps[i].classList.contains("checked")) done++;
+  }
+  var pct=Math.round((done/steps.length)*100);
+  var bar=document.getElementById("bar-"+tn);
+  var num=document.getElementById("pct-"+tn);
+  var card=document.getElementById("task-"+tn);
+  if(bar) bar.style.width=pct+"%";
+  if(num) num.textContent=pct+"%";
+  if(card){
+    if(pct===100){card.classList.add("done");}
+    else{card.classList.remove("done");}
+  }
+}
+
+function restoreTaskState(){
+  for(var key in taskState){
+    if(!taskState[key]) continue;
+    var parts=key.split("-");
+    var el=document.querySelector('.task-step[data-task="'+parts[0]+'"][data-step="'+parts[1]+'"]');
+    if(el){
+      el.classList.add("checked");
+      el.querySelector(".step-check").textContent="\u2713";
+    }
+  }
+  updateTaskProgress("1");
+  updateTaskProgress("2");
+  updateTaskProgress("3");
+}
+
+// ── INIT ──
+buildNav();
+renderMain();
+</script>
+</body>
+</html>
